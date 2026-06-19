@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Elena Chafer | Psicología Clínica Online</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Lora (Serif empática) y Nunito (Sans amigable y legible) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos sutiles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración Tailwind: Aquí definimos la parte de ESTILOS GENERALES (CSS) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#F9F8F6',       /* Arena muy claro - Fondo relajante */
+                        sage: '#A3B1A6',       /* Verde salvia - Transmite paz y salud */
+                        sageLight: '#D1DCD4',  /* Salvia claro para fondos secundarios */
+                        forest: '#2C4035',     /* Verde bosque oscuro - Para textos legibles sin la agresividad del negro */
+                        accent: '#8AA3B3',     /* Azul plomo suave - Para botones secundarios */
+                    },
+                    fontFamily: {
+                        serif: ['"Lora"', 'serif'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Personalizado para detalles específicos -->
+    <style>
+        body {
+            background-color: #F9F8F6;
+            color: #2C4035;
+        }
+
+        /* Ocultar barra de scroll para un look más limpio */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F9F8F6; }
+        ::-webkit-scrollbar-thumb { background: #D1DCD4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A3B1A6; }
+
+        /* Efecto de transición suave para las pestañas */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Utilidad para el Glassmorphism (Efecto cristal) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Notificación personalizada (Sustituto de alert) */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s linear;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage selection:text-white pb-20">
+
+    <!-- BARRA SUPERIOR (Confianza y Credenciales) -->
+    <div class="bg-forest text-base py-2 px-6 text-xs md:text-sm font-light tracking-wide flex justify-between items-center z-50 relative">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-shield-halved text-sage"></i>
+            <span>Terapia 100% Confidencial (RGPD)</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="hidden sm:inline">Colegio Oficial de Psicólogos:</span>
+            <span class="font-semibold">Nº Col. M-34582</span>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="sticky top-0 z-40 glass-panel border-b border-sageLight/50 shadow-sm transition-all">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="font-serif text-2xl tracking-wide text-forest flex items-center gap-2 cursor-pointer" onclick="switchTab('inicio')">
+                <i class="fa-solid fa-seedling text-sage"></i>
+                Elena Chafer
+            </div>
+
+            <!-- Enlaces Pestañas (Desktop) -->
+            <div class="hidden md:flex gap-8 items-center text-forest/80 font-medium">
+                <button onclick="switchTab('inicio')" class="nav-btn active-nav hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="inicio">Inicio</button>
+                <button onclick="switchTab('aula')" class="nav-btn hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="aula">Aula Virtual</button>
+                <button onclick="switchTab('video')" class="nav-btn hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="video">Mi Panel Clínico</button>
+            </div>
+
+            <!-- CTA Secundario -->
+            <button onclick="switchTab('inicio'); setTimeout(() => document.getElementById('reservas').scrollIntoView(), 100);" class="hidden md:inline-block border border-forest text-forest hover:bg-forest hover:text-white px-6 py-2 rounded-full text-sm font-semibold transition-all">
+                Pedir Cita
+            </button>
+
+            <!-- Menú Móvil Hamburguesa -->
+            <button class="md:hidden text-forest text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- CONTENIDO PESTAÑA 1: INICIO -->
+    <!-- ========================================== -->
+    <div id="inicio" class="tab-content active">
+        
+        <!-- HERO SECTION -->
+        <header class="relative px-6 py-20 lg:py-32 overflow-hidden flex flex-col md:flex-row items-center max-w-7xl mx-auto gap-12">
+            
+            <!-- Círculos decorativos fondo (CSS) -->
+            <div class="absolute top-0 right-0 w-[40rem] h-[40rem] bg-sageLight rounded-full mix-blend-multiply filter blur-3xl opacity-50 -z-10 transform translate-x-1/3 -translate-y-1/4"></div>
+
+            <!-- Texto Copywriting -->
+            <div class="md:w-1/2 relative z-10">
+                <span class="inline-block bg-sageLight/50 text-forest px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                    Psicología Clínica y Psicoterapia
+                </span>
+                <h1 class="font-serif text-4xl lg:text-6xl text-forest leading-tight mb-6">
+                    Te acompaño a <span class="italic text-sage">recuperar tu equilibrio</span> emocional.
+                </h1>
+                <p class="text-lg font-light text-forest/80 leading-relaxed mb-8">
+                    Terapia online segura, empática y sin juicios. Encuentra un espacio donde gestionar la ansiedad, entender tus emociones y volver a tomar las riendas de tu día a día, a tu ritmo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#reservas" class="bg-forest text-white px-8 py-4 rounded-full text-center font-semibold shadow-lg hover:bg-sage hover:text-forest transition-colors duration-300">
+                        Comenzar mi terapia
+                    </a>
+                    <button onclick="switchTab('aula')" class="bg-white text-forest border border-sage px-8 py-4 rounded-full text-center font-semibold hover:bg-sageLight transition-colors duration-300">
+                        Explorar cursos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Imagen (Soft / Peaceful) -->
+            <div class="md:w-1/2 relative z-10">
+                <!-- Marco orgánico (CSS borderRadius avanzado en Tailwind classes) -->
+                <div class="relative w-full aspect-square max-w-md mx-auto">
+                    <div class="absolute inset-0 border-2 border-sage rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%] transform translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Psicóloga en sesión online" class="absolute inset-0 w-full h-full object-cover rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%] shadow-xl">
+                </div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN RESERVAS (Sistema sin fricción) -->
+        <section id="reservas" class="py-20 px-6 bg-white relative">
+            <div class="max-w-5xl mx-auto glass-panel p-8 md:p-12 rounded-[2rem] shadow-sm border border-sageLight">
+                
+                <div class="text-center mb-10">
+                    <h2 class="font-serif text-3xl md:text-4xl text-forest mb-4">Agenda tu sesión online</h2>
+                    <p class="font-light text-forest/70 max-w-2xl mx-auto">Selecciona el día y la hora que mejor se adapte a ti. Recibirás un enlace único y encriptado para acceder a nuestra videoconsulta privada.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Calendario Simulado (UI) -->
+                    <div class="bg-base p-6 rounded-2xl border border-sageLight">
+                        <div class="flex justify-between items-center mb-6">
+                            <button class="text-forest hover:text-sage transition"><i class="fa-solid fa-chevron-left"></i></button>
+                            <h3 class="font-semibold text-forest">Octubre 2026</h3>
+                            <button class="text-forest hover:text-sage transition"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <!-- Grid Días -->
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-forest/50 mb-2">
+                            <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                            <div class="py-2 text-forest/30">28</div><div class="py-2 text-forest/30">29</div><div class="py-2 text-forest/30">30</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">1</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">2</div>
+                            <div class="py-2 rounded-lg bg-sage text-white font-bold shadow-md cursor-pointer">3</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">4</div>
+                            
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">5</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">6</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">7</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">8</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">9</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">10</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">11</div>
+                            
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">12</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">13</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">14</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">15</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">16</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">17</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">18</div>
+                            
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">19</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">20</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">21</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">22</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">23</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">24</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">25</div>
+                            
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">26</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">27</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">28</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">29</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">30</div>
+                            <div class="py-2 rounded-lg hover:bg-sageLight cursor-pointer transition">31</div>
+                            <div class="py-2 text-forest/30">1</div>
+                        </div>
+                    </div>
+
+                    <!-- Horas y Confirmación -->
+                    <div>
+                        <h4 class="font-semibold text-forest mb-4">Horas disponibles para el Jueves 3</h4>
+                        <div class="grid grid-cols-3 gap-3 mb-8">
+                            <button class="border border-sageLight py-2 rounded-lg text-sm text-forest hover:border-sage hover:bg-sageLight transition">10:00</button>
+                            <button class="border border-sageLight py-2 rounded-lg text-sm text-forest hover:border-sage hover:bg-sageLight transition">11:30</button>
+                            <button class="border border-sage py-2 rounded-lg text-sm bg-sage/10 text-forest font-bold ring-2 ring-sage transition">16:00</button>
+                            <button class="border border-sageLight py-2 rounded-lg text-sm text-forest hover:border-sage hover:bg-sageLight transition">18:00</button>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); showToast('¡Cita reservada con éxito! Recibirás un email de confirmación.');">
+                            <label class="block text-sm font-semibold text-forest mb-2">Tu Nombre</label>
+                            <input type="text" required class="w-full bg-base border border-sageLight rounded-lg px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-sage" placeholder="¿Cómo prefieres que te llame?">
+                            
+                            <label class="block text-sm font-semibold text-forest mb-2">Email</label>
+                            <input type="email" required class="w-full bg-base border border-sageLight rounded-lg px-4 py-3 mb-6 focus:outline-none focus:ring-2 focus:ring-sage" placeholder="Para enviarte el enlace seguro">
+
+                            <button type="submit" class="w-full bg-forest text-white py-4 rounded-xl font-bold shadow-md hover:bg-sage hover:text-forest transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-calendar-check"></i> Confirmar Sesión
+                            </button>
+                            <p class="text-xs text-center text-forest/50 mt-3 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-lock"></i> Datos protegidos bajo secreto profesional
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONTENIDO PESTAÑA 2: AULA VIRTUAL (CURSOS) -->
+    <!-- ========================================== -->
+    <div id="aula" class="tab-content">
+        <section class="py-16 px-6 max-w-7xl mx-auto min-h-screen">
+            <div class="text-center mb-16 mt-8">
+                <span class="bg-accent/20 text-forest px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Herramientas Autónomas</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-forest mb-4">Aula Virtual</h2>
+                <p class="font-light text-forest/70 max-w-2xl mx-auto text-lg">Cursos en vídeo diseñados para proporcionarte herramientas psicoeducativas que complementen tu proceso o te ayuden a dar el primer paso.</p>
+            </div>
+
+            <!-- CSS Grid de Cursos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Curso 1 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-sageLight hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Meditación">
+                        <div class="absolute inset-0 bg-forest/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button onclick="showToast('Iniciando reproductor de vídeo...')" class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-forest text-2xl shadow-lg hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sage">Ansiedad</span>
+                            <span class="text-xs text-forest/50"><i class="fa-regular fa-clock"></i> 2h 30m</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-forest mb-3">Gestión del Estrés y Regulación del Sistema Nervioso</h3>
+                        <p class="font-light text-sm text-forest/70 mb-6 line-clamp-3">Aprende técnicas basadas en evidencia para identificar tus disparadores emocionales y devolver a tu cuerpo a un estado de calma.</p>
+                        <button onclick="showToast('Añadido a tus cursos.')" class="w-full border-2 border-sageLight text-forest font-semibold py-3 rounded-xl hover:bg-sageLight transition">
+                            Acceder al Curso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Curso 2 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-sageLight hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Diario">
+                        <div class="absolute inset-0 bg-forest/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button onclick="showToast('Iniciando reproductor de vídeo...')" class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-forest text-2xl shadow-lg hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-accent">Autoestima</span>
+                            <span class="text-xs text-forest/50"><i class="fa-regular fa-clock"></i> 1h 45m</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-forest mb-3">Sanar a través del Journaling Terapéutico</h3>
+                        <p class="font-light text-sm text-forest/70 mb-6 line-clamp-3">Una guía práctica para usar la escritura como vía de desahogo, autoconocimiento y reconstrucción de la autoestima.</p>
+                        <button onclick="showToast('Añadido a tus cursos.')" class="w-full border-2 border-sageLight text-forest font-semibold py-3 rounded-xl hover:bg-sageLight transition">
+                            Acceder al Curso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Curso 3 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-sageLight hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1520694478166-daaaaec95b69?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Paz mental">
+                        <div class="absolute inset-0 bg-forest/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button onclick="showToast('Iniciando reproductor de vídeo...')" class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center text-forest text-2xl shadow-lg hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sage">Relaciones</span>
+                            <span class="text-xs text-forest/50"><i class="fa-regular fa-clock"></i> 3h 15m</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-forest mb-3">Establecer Límites Sanos sin Culpa</h3>
+                        <p class="font-light text-sm text-forest/70 mb-6 line-clamp-3">Aprende a comunicarte asertivamente, decir "no" protegiendo tus necesidades y construir vínculos más sanos y equitativos.</p>
+                        <button onclick="showToast('Añadido a tus cursos.')" class="w-full border-2 border-sageLight text-forest font-semibold py-3 rounded-xl hover:bg-sageLight transition">
+                            Acceder al Curso
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONTENIDO PESTAÑA 3: VIDEOCONSULTA -->
+    <!-- ========================================== -->
+    <div id="video" class="tab-content">
+        <section class="py-16 px-6 max-w-5xl mx-auto min-h-screen flex items-center justify-center">
+            
+            <div class="w-full bg-white rounded-[3rem] shadow-xl border border-sageLight p-8 md:p-14 text-center relative overflow-hidden">
+                <!-- Decoración de fondo UI -->
+                <div class="absolute top-0 right-0 bg-sageLight/30 w-64 h-64 rounded-full filter blur-3xl -z-0"></div>
+
+                <div class="relative z-10">
+                    <div class="w-24 h-24 bg-forest/5 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-laptop-medical text-4xl text-forest"></i>
+                    </div>
+
+                    <h2 class="font-serif text-3xl md:text-4xl text-forest mb-2">Mi Panel Clínico</h2>
+                    <p class="text-forest/60 font-light mb-12">Bienvenida, Laura. Tu espacio seguro está listo.</p>
+
+                    <!-- Tarjeta de Próxima Cita -->
+                    <div class="bg-base border border-sageLight rounded-2xl p-6 md:p-8 max-w-2xl mx-auto text-left mb-10">
+                        <div class="flex flex-col md:flex-row justify-between md:items-center gap-6">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-accent font-bold mb-1">Próxima Sesión</p>
+                                <h3 class="font-serif text-2xl text-forest mb-2">Terapia Individual Seguimiento</h3>
+                                <div class="flex items-center gap-4 text-sm font-light text-forest/80">
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-calendar text-sage"></i> Jueves, 3 de Octubre</span>
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-clock text-sage"></i> 16:00 h</span>
+                                </div>
+                            </div>
+                            <div class="text-center md:text-right">
+                                <span class="inline-block px-3 py-1 bg-sage/20 text-forest rounded-full text-xs font-bold mb-2 animate-pulse">
+                                    <i class="fa-solid fa-circle text-[8px] text-green-600 mr-1"></i> Sala de espera abierta
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Entrada (Simulación) -->
+                    <button onclick="showToast('Iniciando conexión segura encriptada... Redirigiendo.')" class="bg-forest text-white px-10 py-5 rounded-full text-lg font-bold shadow-lg hover:bg-sage hover:text-forest transition-all duration-300 transform hover:scale-105 flex items-center justify-center mx-auto gap-3 w-full md:w-auto">
+                        <i class="fa-solid fa-video"></i> Entrar a tu videollamada segura
+                    </button>
+
+                    <!-- Garantía de Privacidad -->
+                    <div class="mt-8 flex items-center justify-center gap-2 text-xs text-forest/50">
+                        <i class="fa-solid fa-lock text-sage"></i>
+                        <span>Conexión cifrada de extremo a extremo (E2EE). Cumplimiento RGPD y HIPAA.</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- FOOTER TRANQUILO -->
+    <footer class="bg-forest text-white py-12 text-center px-6 mt-10">
+        <div class="font-serif text-2xl tracking-wide text-sageLight mb-6 flex justify-center items-center gap-2">
+            <i class="fa-solid fa-seedling text-sage"></i> Elena Chafer
+        </div>
+        <p class="font-light text-sm text-sageLight/70 mb-4 max-w-md mx-auto">Te acompaño a encontrar las herramientas que ya están dentro de ti para vivir con mayor bienestar.</p>
+        <div class="flex justify-center gap-6 mb-8 text-sageLight text-sm font-light">
+            <a href="#" class="hover:text-white transition">Aviso Legal</a>
+            <a href="#" class="hover:text-white transition">Privacidad y RGPD</a>
+            <a href="#" class="hover:text-white transition">Colegio Oficial</a>
+        </div>
+        <p class="font-light text-xs text-sageLight/30 tracking-widest uppercase">© 2026 Dra. Elena Costa - Psicología Clínica.</p>
+    </footer>
+
+    <!-- Contenedor Custom Toast (Para evitar el uso de alert) -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-forest text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50">
+        <i class="fa-solid fa-circle-check text-sage"></i>
+        <span id="toastMessage" class="text-sm font-light"></span>
+    </div>
+
+    <!-- SCRIPTS / JAVASCRIPT: Manejo de Pestañas y Notificaciones -->
+    <script>
+        // Función para cambiar entre pestañas (Inicio / Aula / Video)
+        function switchTab(tabId) {
+            // 1. Ocultar todos los contenidos de pestañas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. Quitar estilos activos de todos los botones de navegación
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-sage', 'text-forest', 'font-bold');
+                btn.classList.add('border-transparent');
+            });
+
+            // 3. Mostrar el contenido seleccionado
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // 4. Resaltar el botón correspondiente en la barra de navegación
+            const targetButton = document.querySelector(`button[data-target="${tabId}"]`);
+            if (targetButton) {
+                targetButton.classList.remove('border-transparent');
+                targetButton.classList.add('border-sage', 'text-forest', 'font-bold');
+            }
+
+            // 5. Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para mostrar notificaciones bonitas en lugar del feo alert() del navegador
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toastMessage");
+            
+            toastMessage.textContent = message;
+            toast.className = "fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-forest text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 show";
+            
+            // Ocultar después de 3 segundos
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
