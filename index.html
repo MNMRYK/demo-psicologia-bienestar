@@ -95,7 +95,7 @@
     </div>
 
     <!-- NAVEGACIÓN PRINCIPAL -->
-<nav class="sticky top-0 z-40 glass-panel border-b border-sageLight/50 shadow-sm transition-all relative">
+    <nav class="sticky top-0 z-40 glass-panel border-b border-sageLight/50 shadow-sm transition-all relative">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
             <div class="font-serif text-2xl tracking-wide text-forest flex items-center gap-2 cursor-pointer" onclick="switchTab('inicio')">
                 <i class="fa-solid fa-seedling text-sage"></i>
@@ -412,7 +412,7 @@
             <a href="#" class="hover:text-white transition">Privacidad y RGPD</a>
             <a href="#" class="hover:text-white transition">Colegio Oficial</a>
         </div>
-        <p class="font-light text-xs text-sageLight/30 tracking-widest uppercase">© 2026 Dra. Elena Costa - Psicología Clínica.</p>
+        <p class="font-light text-xs text-sageLight/30 tracking-widest uppercase">© 2026 Dra. Elena Chafer - Psicología Clínica.</p>
     </footer>
 
     <!-- Contenedor Custom Toast (Para evitar el uso de alert) -->
@@ -453,6 +453,14 @@
 
             // 5. Scroll suave hacia arriba
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para abrir y cerrar el menú del móvil (JS)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            // 'toggle' quita la clase 'hidden' si la tiene, o se la pone si no la tiene
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex'); 
         }
 
         // Función para mostrar notificaciones bonitas en lugar del feo alert() del navegador
