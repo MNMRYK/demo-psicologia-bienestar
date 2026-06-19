@@ -95,29 +95,34 @@
     </div>
 
     <!-- NAVEGACIÓN PRINCIPAL -->
-    <nav class="sticky top-0 z-40 glass-panel border-b border-sageLight/50 shadow-sm transition-all">
+<nav class="sticky top-0 z-40 glass-panel border-b border-sageLight/50 shadow-sm transition-all relative">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <!-- Logo -->
             <div class="font-serif text-2xl tracking-wide text-forest flex items-center gap-2 cursor-pointer" onclick="switchTab('inicio')">
                 <i class="fa-solid fa-seedling text-sage"></i>
                 Elena Chafer
             </div>
 
-            <!-- Enlaces Pestañas (Desktop) -->
             <div class="hidden md:flex gap-8 items-center text-forest/80 font-medium">
                 <button onclick="switchTab('inicio')" class="nav-btn active-nav hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="inicio">Inicio</button>
                 <button onclick="switchTab('aula')" class="nav-btn hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="aula">Aula Virtual</button>
                 <button onclick="switchTab('video')" class="nav-btn hover:text-forest transition-colors border-b-2 border-transparent hover:border-sage py-1" data-target="video">Mi Panel Clínico</button>
             </div>
 
-            <!-- CTA Secundario -->
             <button onclick="switchTab('inicio'); setTimeout(() => document.getElementById('reservas').scrollIntoView(), 100);" class="hidden md:inline-block border border-forest text-forest hover:bg-forest hover:text-white px-6 py-2 rounded-full text-sm font-semibold transition-all">
                 Pedir Cita
             </button>
 
-            <!-- Menú Móvil Hamburguesa -->
-            <button class="md:hidden text-forest text-xl">
+            <button onclick="toggleMobileMenu()" class="md:hidden text-forest text-xl">
                 <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-base border-b border-sageLight/50 shadow-lg flex-col px-6 py-4 gap-4 z-50">
+            <button onclick="switchTab('inicio'); toggleMobileMenu();" class="text-left font-medium text-forest border-b border-sageLight/30 py-2">Inicio</button>
+            <button onclick="switchTab('aula'); toggleMobileMenu();" class="text-left font-medium text-forest border-b border-sageLight/30 py-2">Aula Virtual</button>
+            <button onclick="switchTab('video'); toggleMobileMenu();" class="text-left font-medium text-forest border-b border-sageLight/30 py-2">Mi Panel Clínico</button>
+            <button onclick="switchTab('inicio'); toggleMobileMenu(); setTimeout(() => document.getElementById('reservas').scrollIntoView(), 100);" class="bg-forest text-white px-6 py-2 rounded-full text-sm font-semibold w-max mt-2">
+                Pedir Cita
             </button>
         </div>
     </nav>
